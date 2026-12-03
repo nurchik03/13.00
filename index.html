@@ -1,570 +1,418 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <meta name="description" content="NURSERVICE — профессиональные электромонтажные работы и продажа качественных электротоваров в Бишкеке. Кабели, розетки, щиты, освещение, услуги электрика.">
-  <title>NURSERVICE — Электромонтажные работы и продажа электротоваров | Бишкек</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Али и Даша — приглашение на свадьбу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7efe6; --paper:#fbf6ef; --gold:#a8834f; --gold-l:#d6b98a;
+  --ink:#5a4632; --rose:#efd9cc; --shadow:rgba(120,90,60,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at top,#fdf8f2,var(--bg) 70%);
+  color:var(--ink); font:18px/1.6 "Cormorant Garamond",Georgia,serif;
+  overflow-x:hidden; min-height:100vh;
+}
+body.locked{overflow:hidden}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
+
+/* ---------- Падающие лепестки ---------- */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petal{position:absolute;top:-40px;width:14px;height:18px;border-radius:70% 0 70% 0;
+  background:linear-gradient(135deg,#fff,#f3dccf);box-shadow:0 2px 4px var(--shadow);
+  animation:fall linear forwards}
+@keyframes fall{
+  to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}
+}
+
+/* ---------- Конверт ---------- */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  background:radial-gradient(circle,#fbf4ea,#eadbc8);transition:opacity 1s,visibility 1s}
+#intro.hide{opacity:0;visibility:hidden}
+.env-wrap{text-align:center}
+.envelope{position:relative;width:min(320px,80vw);aspect-ratio:3/2;margin:0 auto 28px;cursor:pointer;
+  animation:float 3s ease-in-out infinite;perspective:800px}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env-back,.env-front,.env-flap{position:absolute;inset:0}
+.env-back{background:#e9d7c0;border-radius:6px;box-shadow:0 20px 40px var(--shadow)}
+.env-front{background:
+  linear-gradient(to top right,#f3e6d4 50%,transparent 50.5%) left/50.5% 100% no-repeat,
+  linear-gradient(to top left,#f3e6d4 50%,transparent 50.5%) right/50.5% 100% no-repeat;
+  border-radius:6px;z-index:3}
+.env-flap{height:60%;background:#e3ceb3;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform .8s ease;z-index:4}
+.env-letter{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:var(--paper);border-radius:4px;
+  z-index:2;display:grid;place-items:center;transition:transform 1s .6s ease}
+.env-letter span{font-size:34px}
+.seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;width:58px;height:58px;
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#c9a46d,#8d6a3a);
+  display:grid;place-items:center;color:#fff8ec;font:28px "Great Vibes",cursive;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);transition:opacity .4s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open .env-letter{transform:translateY(-55%)}
+.tap{letter-spacing:.15em;font-size:15px;color:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+
+/* ---------- Общие секции ---------- */
+section{position:relative;padding:90px 20px;text-align:center}
+.card{max-width:640px;margin:0 auto;background:var(--paper);border:1px solid var(--gold-l);
+  padding:56px 32px;border-radius:4px;position:relative;box-shadow:0 20px 50px var(--shadow)}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid var(--gold-l);border-radius:2px;pointer-events:none}
+.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:22px auto;max-width:300px;color:var(--gold)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+h2.script{font-size:clamp(40px,8vw,60px);line-height:1.1;margin-bottom:10px}
+.small-caps{letter-spacing:.25em;text-transform:uppercase;font-size:14px;color:var(--gold)}
+
+/* Появление при прокрутке */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- Hero ---------- */
+#hero{min-height:100vh;display:grid;place-items:center;padding-top:40px}
+.rings{width:90px;margin:0 auto 10px;animation:spinIn 2s ease both}
+@keyframes spinIn{from{transform:rotate(-180deg) scale(0);opacity:0}}
+.names{font-size:clamp(64px,16vw,120px);line-height:1;margin:10px 0}
+.names .and{display:block;font-size:.45em;margin:6px 0}
+.wish{font-family:"Great Vibes",cursive;font-size:clamp(30px,6vw,44px);color:var(--ink)}
+.letters span{display:inline-block;opacity:0;transform:translateY(20px);animation:up .6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.scroll-hint{margin-top:40px;font-size:14px;letter-spacing:.2em;color:var(--gold);animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(8px)}}
+.heart{display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+
+/* ---------- Текст ---------- */
+.lead{font-style:italic;font-size:26px;color:var(--gold);margin-bottom:6px}
+.text p{font-size:20px;max-width:480px;margin:0 auto}
+
+/* ---------- Таймер ---------- */
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:520px;margin:30px auto 0}
+.timer div{background:var(--paper);border:1px solid var(--gold-l);border-radius:4px;padding:16px 4px;
+  box-shadow:0 8px 20px var(--shadow)}
+.timer b{display:block;font-size:clamp(30px,7vw,44px);font-weight:500;color:var(--gold);line-height:1.1}
+.timer small{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.date-big{font-size:clamp(28px,6vw,38px);font-weight:500}
+
+/* ---------- Программа ---------- */
+.timeline{max-width:460px;margin:30px auto 0;text-align:left;position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:var(--gold-l)}
+.step{position:relative;margin-bottom:26px}
+.step::before{content:"";position:absolute;left:-27px;top:8px;width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--gold)}
+.step time{font-size:24px;font-weight:600;color:var(--gold);margin-right:10px}
+.place a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-l)}
+
+/* ---------- Кнопки / форма ---------- */
+.btn{font:inherit;font-size:19px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#fff;
+  padding:14px 34px;border-radius:40px;transition:.3s;box-shadow:0 8px 20px rgba(168,131,79,.3);min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(168,131,79,.4)}
+.btn.ghost{background:transparent;color:var(--gold);box-shadow:none}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+form{display:grid;gap:14px;max-width:380px;margin:24px auto 0}
+input{font:inherit;font-size:18px;padding:12px 16px;border:1px solid var(--gold-l);border-radius:6px;
+  background:#fff;color:var(--ink);width:100%}
+.choice{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.thanks{display:none;animation:up .8s forwards}
+.thanks.show{display:block}
+.thanks .big{font-size:clamp(44px,9vw,64px)}
+.err{color:#b0563f;font-size:16px;min-height:1em}
+
+footer{padding:40px 20px 60px;text-align:center}
+footer .script{font-size:42px}
+
+/* Музыка */
+#music{position:fixed;right:16px;bottom:16px;z-index:15;width:50px;height:50px;border-radius:50%;
+  border:1px solid var(--gold);background:var(--paper);color:var(--gold);font-size:20px;cursor:pointer;
+  box-shadow:0 6px 16px var(--shadow);display:none}
+#music.on{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Конфетти-сердечки */
+.burst{position:fixed;z-index:30;pointer-events:none;color:var(--gold);font-size:22px;animation:burst 1.6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+
+@media(max-width:600px){
+  section{padding:70px 14px}
+  .card{padding:44px 20px}
+  .timer{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.letters span{opacity:1;transform:none}
+}
+</style>
 </head>
-<body>
+<body class="locked">
 
-  <!-- ==================== ШАПКА САЙТА ==================== -->
-  <header class="site-header" id="header">
-    <div class="container header-container">
-      <a href="#" class="logo" aria-label="NURSERVICE - на главную">
-        <span class="logo-icon"><i class="fas fa-bolt"></i></span>
-        <span class="logo-text">NUR<span class="logo-highlight">SERVICE</span></span>
-      </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Основное меню">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link active">Главная</a></li>
-          <li><a href="#catalog" class="nav-link">Каталог</a></li>
-          <li><a href="#categories" class="nav-link">Категории</a></li>
-          <li><a href="#advantages" class="nav-link">Преимущества</a></li>
-          <li><a href="#about" class="nav-link">О нас</a></li>
-          <li><a href="#faq" class="nav-link">FAQ</a></li>
-          <li><a href="#contacts" class="nav-link">Контакты</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <div class="search-box" id="searchBox">
-          <input type="text" id="searchInput" class="search-input" placeholder="Поиск товаров..." autocomplete="off">
-          <button class="search-btn" aria-label="Поиск"><i class="fas fa-search"></i></button>
-        </div>
-        <button class="cart-btn" id="cartBtn" aria-label="Открыть корзину">
-          <i class="fas fa-shopping-cart"></i>
-          <span class="cart-count" id="cartCount">0</span>
-        </button>
-        <button class="burger-btn" id="burgerBtn" aria-label="Меню" aria-expanded="false">
-          <span class="burger-line"></span>
-          <span class="burger-line"></span>
-          <span class="burger-line"></span>
-        </button>
-      </div>
+<!-- ======= Конверт (заставка) ======= -->
+<div id="intro">
+  <div class="env-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть приглашение">
+      <div class="env-back"></div>
+      <div class="env-letter"><span class="script">А &amp; Д</span></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">АД</div>
     </div>
-  </header>
+    <p class="tap">НАЖМИТЕ, ЧТОБЫ ОТКРЫТЬ</p>
+  </div>
+</div>
 
-  <main>
-    <!-- ==================== ГЛАВНЫЙ ЭКРАН (HERO) ==================== -->
-    <section id="home" class="hero-section">
-      <div class="hero-bg-particles">
-        <div class="particle particle-1"></div>
-        <div class="particle particle-2"></div>
-        <div class="particle particle-3"></div>
-        <div class="particle particle-4"></div>
-        <div class="particle particle-5"></div>
-        <div class="particle particle-6"></div>
-      </div>
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <i class="fas fa-star"></i> ТОП-электрики 2026
-          </div>
-          <h1 class="hero-title">NURSERVICE</h1>
-          <p class="hero-subtitle">Профессиональные электромонтажные работы и продажа качественных электротоваров</p>
-          <p class="hero-description">Более 3 лет на рынке Кыргызстана. Выполняем электромонтаж любой сложности: от замены розетки до полной электрификации зданий. Гарантия на все виды работ до 5 лет.</p>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <span class="stat-number">1250+</span>
-              <span class="stat-label">Выполненных проектов</span>
-            </div>
-            <div class="hero-stat">
-              <span class="stat-number">850+</span>
-              <span class="stat-label">Довольных клиентов</span>
-            </div>
-            <div class="hero-stat">
-              <span class="stat-number">10</span>
-              <span class="stat-label">Лет опыта</span>
-            </div>
-          </div>
-          <div class="hero-buttons">
-            <a href="#catalog" class="btn btn-primary btn-lg hero-btn">
-              <i class="fas fa-list"></i> Перейти в каталог
-            </a>
-            <a href="#contacts" class="btn btn-outline btn-lg">
-              <i class="fas fa-phone"></i> Связаться с нами
-            </a>
-          </div>
-        </div>
-        <div class="hero-image">
-          <div class="hero-image-glow"></div>
-          <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
-            <rect x="120" y="80" width="260" height="280" rx="12" fill="#2d3436" stroke="#636e72" stroke-width="3"/>
-            <rect x="135" y="95" width="230" height="250" rx="6" fill="#dfe6e9"/>
-            <rect x="150" y="110" width="90" height="40" rx="4" fill="#ff7f00"/>
-            <rect x="150" y="160" width="90" height="40" rx="4" fill="#ff7f00" opacity="0.8"/>
-            <rect x="150" y="210" width="90" height="40" rx="4" fill="#ff7f00" opacity="0.6"/>
-            <rect x="260" y="110" width="90" height="40" rx="4" fill="#00b894"/>
-            <rect x="260" y="160" width="90" height="40" rx="4" fill="#00b894" opacity="0.8"/>
-            <rect x="260" y="210" width="90" height="40" rx="4" fill="#0984e3"/>
-            <circle cx="175" cy="130" r="5" fill="#2ecc71"/>
-            <circle cx="175" cy="180" r="5" fill="#2ecc71"/>
-            <circle cx="175" cy="230" r="5" fill="#2ecc71"/>
-            <circle cx="285" cy="130" r="5" fill="#2ecc71"/>
-            <circle cx="285" cy="180" r="5" fill="#2ecc71"/>
-            <circle cx="285" cy="230" r="5" fill="#f1c40f"/>
-            <path d="M120 120 L150 130" stroke="#ff7f00" stroke-width="4"/>
-            <path d="M120 120 L150 180" stroke="#ff7f00" stroke-width="4"/>
-            <path d="M120 120 L150 230" stroke="#ff7f00" stroke-width="4"/>
-            <path d="M120 120 L260 130" stroke="#00b894" stroke-width="4"/>
-            <path d="M120 120 L260 180" stroke="#00b894" stroke-width="4"/>
-            <path d="M120 120 L260 230" stroke="#0984e3" stroke-width="4"/>
-            <circle cx="250" cy="45" r="20" fill="#f1c40f" opacity="0.3"/>
-            <circle cx="250" cy="45" r="14" fill="#ffeaa7"/>
-            <path d="M240 55 L260 55 L255 70 L245 70 Z" fill="#b2bec3"/>
-            <line x1="250" y1="70" x2="250" y2="95" stroke="#ff7f00" stroke-width="3"/>
-          </svg>
-        </div>
-      </div>
-      <div class="hero-scroll-indicator">
-        <span>Прокрутите вниз</span>
-        <i class="fas fa-chevron-down"></i>
-      </div>
-    </section>
+<div id="petals"></div>
+<button id="music" aria-label="Музыка">♪</button>
 
-    <!-- ==================== СРОЧНЫЙ ВЫЗОВ ЭЛЕКТРИКА ==================== -->
-    <section class="cta-section">
-      <div class="container cta-container">
-        <div class="cta-content">
-          <i class="fas fa-clock cta-icon"></i>
-          <h2>Срочный вызов электрика в Бишкеке</h2>
-          <p>Выезд в течение 30 минут! Работаем 24/7 без выходных. Аварийное вскрытие щитов, замена проводки, устранение короткого замыкания.</p>
-        </div>
-        <a href="tel:+996552535540" class="btn btn-primary btn-lg cta-btn">
-          <i class="fas fa-phone-alt"></i> Вызвать электрика
-        </a>
-      </div>
-    </section>
+<!-- ======= Главный экран ======= -->
+<section id="hero">
+  <div>
+    <svg class="rings" viewBox="0 0 100 70" fill="none" stroke="#a8834f" stroke-width="3">
+      <circle cx="38" cy="42" r="22"/><circle cx="62" cy="42" r="22"/>
+      <path d="M56 14l6-8 6 8-6 6z" stroke-width="2"/>
+    </svg>
+    <p class="small-caps">Приглашение на свадьбу</p>
+    <h1 class="names script letters" id="names">Али<span class="and">менен</span>Даща</h1>
+    <p class="wish">көп жаща <span class="heart">♡</span></p>
+    <p class="scroll-hint">ЛИСТАЙТЕ ВНИЗ ↓</p>
+  </div>
+</section>
 
-    <!-- ==================== КАТЕГОРИИ ==================== -->
-    <section id="categories" class="categories-section section-padding">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Категории товаров и услуг</h2>
-          <p class="section-subtitle">Выберите нужную категорию, чтобы просмотреть все доступные позиции</p>
-        </div>
-        <div class="categories-grid">
-          <div class="category-card" data-category="cables">
-            <div class="category-icon-wrapper">
-              <i class="fas fa-bolt category-icon"></i>
-            </div>
-            <h3>Кабельная продукция</h3>
-            <p>Силовые кабели, провода, СИП, гофра, кабель-каналы</p>
-            <span class="category-count">25 товаров</span>
-          </div>
-          <div class="category-card" data-category="pipes">
-            <div class="category-icon-wrapper">
-              <i class="fas fa-grip-lines category-icon"></i>
-            </div>
-            <h3>Трубы и кабель-каналы</h3>
-            <p>Гофрированные трубы, ПВХ трубы, металлические лотки</p>
-            <span class="category-count">12 товаров</span>
-          </div>
-          <div class="category-card" data-category="sockets">
-            <div class="category-icon-wrapper">
-              <i class="fas fa-plug category-icon"></i>
-            </div>
-            <h3>Розетки и выключатели</h3>
-            <p>Розетки, выключатели, диммеры, USB-розетки, рамки</p>
-            <span class="category-count">30 товаров</span>
-          </div>
-          <div class="category-card" data-category="panels">
-            <div class="category-icon-wrapper">
-              <i class="fas fa-server category-icon"></i>
-            </div>
-            <h3>Щиты и оборудование</h3>
-            <p>Электрощиты, автоматы, УЗО, дифавтоматы, DIN-рейки</p>
-            <span class="category-count">18 товаров</span>
-          </div>
-          <div class="category-card" data-category="lighting">
-            <div class="category-icon-wrapper">
-              <i class="fas fa-lightbulb category-icon"></i>
-            </div>
-            <h3>Освещение</h3>
-            <p>LED лампы, прожекторы, светильники, люстры, трековые системы</p>
-            <span class="category-count">22 товара</span>
-          </div>
-          <div class="category-card" data-category="services">
-            <div class="category-icon-wrapper">
-              <i class="fas fa-tools category-icon"></i>
-            </div>
-            <h3>Услуги электрика</h3>
-            <p>Монтаж, демонтаж, диагностика, штробление, проектирование</p>
-            <span class="category-count">15 услуг</span>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- ======= Обращение ======= -->
+<section>
+  <div class="card text reveal">
+    <p class="lead">Дорогие родные и близкие!</p>
+    <div class="divider">♡</div>
+    <p>С огромной радостью приглашаем вас разделить с нами самый важный и счастливый день — нашу свадьбу!</p>
+    <div class="divider">♡</div>
+    <p>Ваше присутствие сделает наш праздник ещё более особенным и тёплым.</p>
+  </div>
+</section>
 
-    <!-- ==================== КАТАЛОГ ТОВАРОВ ==================== -->
-    <section id="catalog" class="catalog-section section-padding">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Каталог товаров и услуг</h2>
-          <p class="section-subtitle">Более 120 позиций электротоваров и электромонтажных услуг</p>
-        </div>
-
-        <div class="category-filter" id="categoryFilter">
-          <button class="filter-btn active" data-category="all"><i class="fas fa-th-large"></i> Все товары</button>
-          <button class="filter-btn" data-category="cables"><i class="fas fa-bolt"></i> Кабели</button>
-          <button class="filter-btn" data-category="pipes"><i class="fas fa-grip-lines"></i> Трубы</button>
-          <button class="filter-btn" data-category="sockets"><i class="fas fa-plug"></i> Розетки</button>
-          <button class="filter-btn" data-category="panels"><i class="fas fa-server"></i> Щиты</button>
-          <button class="filter-btn" data-category="lighting"><i class="fas fa-lightbulb"></i> Освещение</button>
-          <button class="filter-btn" data-category="services"><i class="fas fa-tools"></i> Услуги</button>
-        </div>
-
-        <div class="sort-bar">
-          <span>Сортировать:</span>
-          <button class="sort-btn active" data-sort="default">По умолчанию</button>
-          <button class="sort-btn" data-sort="price-asc">Цена ↑</button>
-          <button class="sort-btn" data-sort="price-desc">Цена ↓</button>
-          <button class="sort-btn" data-sort="name">По названию</button>
-        </div>
-
-        <div class="catalog-grid" id="catalogGrid"></div>
-
-        <div class="pagination" id="pagination"></div>
-      </div>
-    </section>
-
-    <!-- ==================== ПРЕИМУЩЕСТВА ==================== -->
-    <section id="advantages" class="advantages-section section-padding">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Почему выбирают NURSERVICE</h2>
-          <p class="section-subtitle">Мы обеспечиваем высочайший уровень сервиса и качества</p>
-        </div>
-        <div class="advantages-grid">
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-medal"></i></div>
-            <h3>Качественные материалы</h3>
-            <p>Работаем только с сертифицированной продукцией от ведущих мировых производителей: ABB, Schneider Electric, Legrand, IEK.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-tachometer-alt"></i></div>
-            <h3>Быстрое выполнение</h3>
-            <p>Среднее время выполнения заказа — 1-2 дня. Срочные заявки обрабатываем в течение 2 часов.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-user-tie"></i></div>
-            <h3>Опытные специалисты</h3>
-            <p>В нашей команде только квалифицированные электрики с опытом от 5 лет.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
-            <h3>Гарантия до 2 лет</h3>
-            <p>Предоставляем расширенную гарантию на все виды работ и материалов.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-tags"></i></div>
-            <h3>Прозрачные цены</h3>
-            <p>Фиксированная стоимость работ без скрытых платежей. Детальная смета перед началом.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-cogs"></i></div>
-            <h3>Современное оборудование</h3>
-            <p>Используем профессиональный инструмент Hilti, Bosch, Makita.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-clock"></i></div>
-            <h3>Работаем 24/7</h3>
-            <p>Принимаем заявки круглосуточно. Аварийный выезд в любое время.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-file-contract"></i></div>
-            <h3>Работа по договору</h3>
-            <p>Заключаем официальный договор. Предоставляем все закрывающие документы.</p>
-          </div>
-          <div class="advantage-card">
-            <div class="advantage-icon"><i class="fas fa-map-marker-alt"></i></div>
-            <h3>Работаем по всему Бишкеку</h3>
-            <p>Выполняем заказы в Бишкеке.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== О НАС ==================== -->
-    <section id="about" class="about-section section-padding">
-      <div class="container">
-        <div class="about-content">
-          <div class="about-text">
-            <h2 class="section-title" style="text-align: left;">О компании NURSERVICE</h2>
-            <p class="about-intro"><strong>NURSERVICE</strong> — это профессиональная электромонтажная компания с 10-летним опытом работы на рынке Кыргызстана.</p>
-            <p>За годы работы мы выполнили более <strong>1250 проектов</strong> различной сложности: от замены розетки в квартире до полной электрификации крупных коммерческих объектов.</p>
-            <p>Мы тщательно отбираем материалы для продажи и монтажа, сотрудничая только с проверенными поставщиками.</p>
-            <div class="about-features">
-              <div class="about-feature">
-                <i class="fas fa-check-circle"></i>
-                <div>
-                  <strong>Лицензированные специалисты</strong>
-                  <p>Все электрики имеют допуски и аттестацию</p>
-                </div>
-              </div>
-              <div class="about-feature">
-                <i class="fas fa-check-circle"></i>
-                <div>
-                  <strong>Собственный склад</strong>
-                  <p>Более 5000 позиций электротоваров в наличии</p>
-                </div>
-              </div>
-              <div class="about-feature">
-                <i class="fas fa-check-circle"></i>
-                <div>
-                  <strong>Бесплатный выезд</strong>
-                  <p>Бесплатно выезжаем на оценку объекта</p>
-                </div>
-              </div>
-              <div class="about-feature">
-                <i class="fas fa-check-circle"></i>
-                <div>
-                  <strong>Проектирование</strong>
-                  <p>Разрабатываем проекты электроснабжения</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="about-image-wrapper">
-            <div class="about-image-main">
-              <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg" class="about-svg">
-                <rect x="30" y="30" width="340" height="290" rx="16" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
-                <rect x="60" y="60" width="120" height="90" rx="8" fill="#ff7f00" opacity="0.15"/>
-                <rect x="220" y="60" width="120" height="90" rx="8" fill="#ff7f00" opacity="0.15"/>
-                <rect x="60" y="170" width="280" height="60" rx="8" fill="#2d3436" opacity="0.1"/>
-                <circle cx="120" cy="105" r="20" fill="#ff7f00" opacity="0.5"/>
-                <circle cx="280" cy="105" r="20" fill="#ff7f00" opacity="0.5"/>
-                <rect x="140" y="185" width="100" height="30" rx="4" fill="#ff7f00"/>
-                <line x1="120" y1="40" x2="120" y2="15" stroke="#ff7f00" stroke-width="3"/>
-                <line x1="280" y1="40" x2="280" y2="15" stroke="#ff7f00" stroke-width="3"/>
-                <text x="200" y="260" text-anchor="middle" fill="#ff7f00" font-weight="bold" font-size="18">NURSERVICE</text>
-              </svg>
-            </div>
-            <div class="about-experience-badge">
-              <span class="badge-number">10</span>
-              <span class="badge-text">лет<br>опыта</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== FAQ ==================== -->
-    <section id="faq" class="faq-section section-padding">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Часто задаваемые вопросы</h2>
-          <p class="section-subtitle">Ответы на самые популярные вопросы наших клиентов</p>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Сколько стоит вызов электрика на дом?</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Выезд специалиста в пределах Бишкека — <strong>бесплатный</strong> при заказе работ. Диагностика и консультация также бесплатны. Стоимость работ рассчитывается индивидуально после осмотра объекта.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Какие гарантии вы предоставляете?</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Мы предоставляем <strong>гарантию до 5 лет</strong> на все виды электромонтажных работ. В случае возникновения проблем в гарантийный период мы бесплатно выезжаем и устраняем неисправности.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Работаете ли вы в выходные и праздники?</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Да, мы работаем <strong>24/7 без выходных и праздников</strong>. Аварийные вызовы принимаем круглосуточно.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Можно ли купить материалы без заказа монтажа?</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Конечно! У нас собственный склад электротоваров, и вы можете приобрести любые материалы без заказа монтажных работ.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Делаете ли вы проекты электроснабжения?</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Да, мы разрабатываем проекты электроснабжения любой сложности: для квартир, частных домов, офисов, коммерческих и промышленных объектов.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Как быстро вы можете приехать на аварийный вызов?</span>
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Среднее время прибытия на аварийный вызов в Бишкеке составляет <strong>30-40 минут</strong>.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== КОНТАКТЫ ==================== -->
-    <section id="contacts" class="contacts-section section-padding">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Наши контакты</h2>
-          <p class="section-subtitle">Свяжитесь с нами любым удобным способом</p>
-        </div>
-        <div class="contacts-grid">
-          <div class="contact-card">
-            <div class="contact-icon-wrapper"><i class="fas fa-phone-alt"></i></div>
-            <h3>Телефон</h3>
-            <a href="tel:+996552535540" class="contact-link">+996 552 535 540</a>
-            <p>звонить по номеру</p>
-            <button class="btn btn-primary" onclick="window.location.href='tel:+996555123456'">
-              <i class="fas fa-phone"></i> Позвонить
-            </button>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon-wrapper"><i class="fab fa-whatsapp"></i></div>
-            <h3>WhatsApp</h3>
-            <a href="https://wa.me/996552535540" target="_blank" class="contact-link">+996 552 535 540</a>
-            <p>Отвечаем в течение 5 минут</p>
-            <a href="https://wa.me/996552535540" target="_blank" class="btn btn-primary">
-              <i class="fab fa-whatsapp"></i> Написать
-            </a>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon-wrapper"><i class="fas fa-envelope"></i></div>
-            <h3>Email</h3>
-            <a href="nuradil.zholdoshev@yandex.ru" class="contact-link">nuradil.zholdoshev@yandex.ru</a>
-            <p>Отвечаем в течение 5 минут</p>
-
-            <a href="mailto:info@nurservice.kg" class="btn btn-primary">
-              <i class="fas fa-paper-plane"></i> Отправить
-            </a>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon-wrapper"><i class="fas fa-map-marker-alt"></i></div>
-            <h3>Адрес</h3>
-            <p>г. Бишкек, ул. Жибек Жолу, 479</p>
-            <p>Ориентир: Парк Панфилова</p>
-            <a href="#" class="btn btn-primary">
-              <i class="fas fa-map-marked-alt"></i> На карте
-            </a>
-          </div>
-        </div>
-        <div class="contacts-working-hours">
-          <div class="working-hours-card">
-            <i class="far fa-clock"></i>
-            <div>
-              <strong>Режим работы</strong>
-              <p>круглосуточно</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== ПОДВАЛ ==================== -->
-  <footer class="site-footer">
-    <div class="container footer-container">
-      <div class="footer-grid">
-        <div class="footer-col footer-brand-col">
-          <a href="#" class="logo footer-logo">
-            <span class="logo-icon"><i class="fas fa-bolt"></i></span>
-            <span class="logo-text">NUR<span class="logo-highlight">SERVICE</span></span>
-          </a>
-          <p>Профессиональные электромонтажные работы и качественные электротовары с гарантией.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Категории</h4>
-          <ul>
-            <li><a href="#catalog">Кабельная продукция</a></li>
-            <li><a href="#catalog">Трубы и кабель-каналы</a></li>
-            <li><a href="#catalog">Розетки и выключатели</a></li>
-            <li><a href="#catalog">Щиты и оборудование</a></li>
-            <li><a href="#catalog">Освещение</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Услуги</h4>
-          <ul>
-            <li><a href="#catalog">Электромонтаж</a></li>
-            <li><a href="#catalog">Проектирование</a></li>
-            <li><a href="#catalog">Диагностика</a></li>
-            <li><a href="#catalog">Аварийный вызов</a></li>
-            <li><a href="#catalog">Консультация</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Контакты</h4>
-          <ul class="footer-contacts">
-            <li><i class="fas fa-phone-alt"></i> <a href="tel:+996 552 535 540">+996 552 535 540</a></li>
-            <li><i class="fas fa-phone-alt"></i> <a href="tel:+996 552 535 540">+996 552 535 540</a></li>
-            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/996 552 535 540">WhatsApp</a></li>
-            <li><i class="fas fa-envelope"></i> <a href="nuradil.zholdoshev@yandex.ru">nuradil.zholdoshev@yandex.ru</a></li>
-            <li><i class="fas fa-map-marker-alt"></i> г. Бишкек, ул. Жибек Жолу, 479</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 NURSERVICE. Все права защищены.</p>
-        <p>Разработал   <a href="https://www.instagram.com/15nursultan_/" aria-label="Instagram"><i class="fab fa-instagram"></i>15nursultan_</a> </p>
-      </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== МОДАЛЬНОЕ ОКНО КОРЗИНЫ ==================== -->
-  <div class="cart-modal-overlay" id="cartModalOverlay">
-    <div class="cart-modal" id="cartModal">
-      <div class="cart-modal-header">
-        <h3><i class="fas fa-shopping-cart"></i> Ваша корзина</h3>
-        <button class="close-cart-btn" id="closeCartBtn" aria-label="Закрыть корзину">&times;</button>
-      </div>
-      <div class="cart-modal-body" id="cartItemsContainer"></div>
-      <div class="cart-modal-footer" id="cartFooter" style="display: none;">
-        <div class="cart-total">
-          <span>Итого:</span>
-          <span class="cart-total-price" id="cartTotalPrice">0 сом</span>
-        </div>
-        <div class="cart-actions">
-          <button class="btn btn-secondary" id="clearCartBtn"><i class="fas fa-trash-alt"></i> Очистить</button>
-          <button class="btn btn-primary" id="checkoutBtn"><i class="fab fa-whatsapp"></i> Оформить заказ</button>
-        </div>
-      </div>
-      <div class="cart-empty" id="cartEmpty">
-        <i class="fas fa-shopping-basket"></i>
-        <p>Корзина пуста</p>
-        <span>Добавьте товары из каталога</span>
-      </div>
+<!-- ======= Дата и таймер ======= -->
+<section>
+  <div class="reveal">
+    <h2 class="script">Когда</h2>
+    <p class="date-big" id="dateText"></p>
+    <div class="timer" id="timer">
+      <div><b id="d">0</b><small>дней</small></div>
+      <div><b id="h">0</b><small>часов</small></div>
+      <div><b id="m">0</b><small>минут</small></div>
+      <div><b id="s">0</b><small>секунд</small></div>
     </div>
   </div>
+</section>
 
-  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+<!-- ======= Программа и место ======= -->
+<section>
+  <div class="card reveal">
+    <h2 class="script">Программа дня</h2>
+    <div class="timeline" id="timeline"></div>
+    <div class="divider">♡</div>
+    <p class="small-caps">Место проведения</p>
+    <p class="place" style="font-size:22px;margin-top:8px">
+      <b id="venueName"></b><br><span id="venueAddr"></span><br>
+      <a id="venueMap" href="#" target="_blank" rel="noopener">Открыть на карте →</a>
+    </p>
+  </div>
+</section>
 
-  <script src="script.js"></script>
+<!-- ======= RSVP ======= -->
+<section id="rsvp">
+  <div class="card reveal">
+    <div id="rsvpForm">
+      <h2 class="script">Вы придёте?</h2>
+      <p>Пожалуйста, подтвердите своё присутствие до <b id="deadline"></b></p>
+      <form id="form" novalidate>
+        <input id="guestName" placeholder="Ваше имя и фамилия" autocomplete="name" required>
+        <input id="guestCount" type="number" min="1" max="10" value="1" placeholder="Сколько человек">
+        <p class="err" id="err"></p>
+        <div class="choice">
+          <button type="submit" class="btn" data-answer="yes">Да, я приду! ♡</button>
+          <button type="submit" class="btn ghost" data-answer="no">К сожалению, не смогу</button>
+        </div>
+      </form>
+    </div>
+    <div class="thanks" id="thanks">
+      <p class="big script" id="thanksTitle">Спасибо!</p>
+      <p id="thanksText"></p>
+      <button class="btn ghost" id="again" style="margin-top:20px">Изменить ответ</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>С любовью,</p>
+  <p class="script">Али и Даша</p>
+</footer>
+
+<!-- Музыка (необязательно): положите файл music.mp3 рядом с index.html -->
+<audio id="audio" src="music.mp3" loop preload="none"></audio>
+
+<script>
+{
+/* ================== НАСТРОЙКИ — ПОМЕНЯЙТЕ ПОД СЕБЯ ================== */
+const CONFIG = {
+  date: "2026-12-05T13:00:00",          // дата и время свадьбы
+  deadline: "12 декабрь",                    // до какого числа подтвердить
+  venueName: "Сонька Арена",
+  venueAddr: "г. Бишкек, ул. Суеркулова, 1/3",
+  mapUrl: "https://2gis.kg/bishkek/geo/15763234351125451/74.617321,42.837228",     // ссылка на 2ГИС / Google Maps
+  whatsapp: "996700800625",              // номер для ответов (без +), куда придёт сообщение
+  program: [
+    ["12:00", "Сбор гостей"],
+    ["12:30", "акча чогултмай"],
+    ["13:00", "свадьба башталмай"],
+    ["16:00", "Свадебный торт и завершение вечера депкойда"]
+  ]
+};
+/* =================================================================== */
+
+const $ = id => document.getElementById(id);
+const wedding = new Date(CONFIG.date);
+
+// Заполняем данные
+$("dateText").textContent = wedding.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})
+  + " · " + wedding.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+$("deadline").textContent = CONFIG.deadline;
+$("venueName").textContent = CONFIG.venueName;
+$("venueAddr").textContent = CONFIG.venueAddr;
+$("venueMap").href = CONFIG.mapUrl;
+$("timeline").innerHTML = CONFIG.program.map(([t,txt]) =>
+  `<div class="step"><time>${t}</time>${txt}</div>`).join("");
+
+// Буквы имён появляются по одной
+function splitLetters(el){
+  let i = 0;
+  [...el.childNodes].forEach(node => {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      [...node.textContent].forEach(ch => {
+        const s = document.createElement("span");
+        s.textContent = ch; s.style.animationDelay = (0.3 + i++ * 0.12) + "s";
+        frag.appendChild(s);
+      });
+      node.replaceWith(frag);
+    } else {
+      node.style.animationDelay = (0.3 + i++ * 0.12) + "s";
+    }
+  });
+}
+
+// Открытие конверта
+let opened = false;
+function openEnvelope(){
+  if (opened) return; opened = true;
+  $("envelope").classList.add("open");
+  setTimeout(() => {
+    $("intro").classList.add("hide");
+    document.body.classList.remove("locked");
+    splitLetters($("names"));
+    startPetals();
+    tryMusic();
+  }, 1700);
+}
+$("envelope").addEventListener("click", openEnvelope);
+$("envelope").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openEnvelope(); });
+
+// Лепестки
+function startPetals(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("petals");
+  setInterval(() => {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.setProperty("--dx", (Math.random() * 200 - 100) + "px");
+    p.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    p.style.animationDuration = (7 + Math.random() * 6) + "s";
+    box.appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }, 600);
+}
+
+// Музыка (если файл music.mp3 есть)
+const audio = $("audio"), mBtn = $("music");
+function tryMusic(){
+  audio.play().then(() => { mBtn.style.display = "block"; mBtn.classList.add("on"); }).catch(() => {});
+}
+mBtn.addEventListener("click", () => {
+  if (audio.paused) { audio.play(); mBtn.classList.add("on"); }
+  else { audio.pause(); mBtn.classList.remove("on"); }
+});
+
+// Таймер обратного отсчёта
+function tick(){
+  let diff = Math.max(0, wedding - new Date());
+  const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+  const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+  const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
+  $("d").textContent = d; $("h").textContent = h;
+  $("m").textContent = m; $("s").textContent = Math.floor(diff / 1000);
+}
+tick(); setInterval(tick, 1000);
+
+// Появление секций при прокрутке
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); }
+}), {threshold: .2});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Сердечки-салют
+function burst(x, y){
+  for (let i = 0; i < 24; i++) {
+    const h = document.createElement("span");
+    h.className = "burst"; h.textContent = i % 3 ? "♡" : "✦";
+    h.style.left = x + "px"; h.style.top = y + "px";
+    const a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 160;
+    h.style.setProperty("--x", Math.cos(a) * r + "px");
+    h.style.setProperty("--y", Math.sin(a) * r + "px");
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1700);
+  }
+}
+
+// RSVP: ответ уходит сообщением в WhatsApp
+let answer = "yes";
+document.querySelectorAll("[data-answer]").forEach(b =>
+  b.addEventListener("click", () => answer = b.dataset.answer));
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("guestName").value.trim();
+  const count = Math.max(1, parseInt($("guestCount").value) || 1);
+  if (!name) { $("err").textContent = "Пожалуйста, укажите имя"; $("guestName").focus(); return; }
+  $("err").textContent = "";
+
+  const msg = answer === "yes"
+    ? `Здравствуйте! Это ${name}. С радостью приду на свадьбу Али и Даши! Нас будет: ${count}.`
+    : `Здравствуйте! Это ${name}. К сожалению, не смогу прийти на свадьбу Али и Даши. Поздравляю вас!`;
+
+  if (answer === "yes") {
+    const r = e.submitter ? e.submitter.getBoundingClientRect() : {left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+    $("thanksTitle").textContent = "Ура! Ждём вас!";
+    $("thanksText").textContent = `${name}, мы очень рады! До встречи ${$("dateText").textContent}.`;
+  } else {
+    $("thanksTitle").textContent = "Жаль…";
+    $("thanksText").textContent = `${name}, спасибо, что сообщили. Будем скучать!`;
+  }
+  $("rsvpForm").style.display = "none";
+  $("thanks").classList.add("show");
+
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+});
+
+$("again").addEventListener("click", () => {
+  $("thanks").classList.remove("show");
+  $("rsvpForm").style.display = "block";
+});
+}
+</script>
 </body>
 </html>
